@@ -62,6 +62,36 @@
   .chip.game.on.g2 { background: #27ae60; border-color: #27ae60; }
   .chip.game.on.g3 { background: #00b8a9; border-color: #00b8a9; }
   .chip.game.on.g0, .chip.game.on.g1, .chip.game.on.g2, .chip.game.on.g3 { color: #fff; }
+
+  /* 日期筛选 */
+  .date-section { margin-top: 12px; }
+  .date-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .date-hint { color: var(--muted); font-size: 12.5px; }
+  .btn-ghost {
+    border: none; background: none; color: var(--muted); font-size: 12.5px;
+    cursor: pointer; padding: 2px 6px; border-radius: 6px;
+  }
+  .btn-ghost:hover { color: var(--accent); background: rgba(37,99,235,.08); }
+  .date-strip {
+    display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px 6px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .date-strip::-webkit-scrollbar { height: 4px; }
+  .date-strip::-webkit-scrollbar-thumb { background: var(--line); border-radius: 999px; }
+  .date-card {
+    flex: 0 0 auto; min-width: 56px; text-align: center;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    border-radius: 10px; padding: 5px 8px; cursor: pointer; user-select: none;
+    transition: all .12s;
+  }
+  .date-card:hover { border-color: var(--accent); }
+  .date-card.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .date-card.empty { opacity: .45; }
+  .date-card .weekday { font-size: 10.5px; color: var(--muted); line-height: 1.3; }
+  .date-card .day { font-size: 13px; font-weight: 600; line-height: 1.3; }
+  .date-card .count { font-size: 10.5px; color: var(--muted); line-height: 1.3; }
+  .date-card.active .weekday, .date-card.active .count { color: rgba(255,255,255,.85); }
+
   input[type=search] {
     flex: 1; min-width: 200px;
     border: 1px solid var(--line); background: var(--card); color: var(--ink);
@@ -86,7 +116,7 @@
   .badge.game.g2 { background: #27ae60; }
   .badge.game.g3 { background: #00b8a9; }
   .badge.region { background: var(--ink); opacity: .82; font-weight: 500; }
-  .date { margin-left: auto; color: var(--muted); font-size: 12.5px; }
+  .date { margin-left: auto; color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
   .card h2 { font-size: 16.5px; margin: 0 0 8px; font-weight: 600; }
   .card .summary { font-size: 14px; color: var(--ink); margin: 0 0 12px; }
   .sources { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
@@ -108,10 +138,16 @@
 
   <div class="controls">
     <div class="row" id="gameRow"></div>
+
+    <div class="date-section">
+      <div class="date-header">
+        <span class="date-hint">按日期筛选（再次点击当前日期可取消单日筛选）</span>
+        <button class="btn-ghost" id="allDatesBtn">查看全部日期</button>
+      </div>
+      <div class="date-strip" id="dateStrip"></div>
+    </div>
+
     <div class="row">
-      <div class="chip range on" data-range="all">全部时间</div>
-      <div class="chip range" data-range="7">近 7 天</div>
-      <div class="chip range" data-range="30">近 30 天</div>
       <input type="search" id="q" placeholder="搜索标题 / 摘要 / 来源…">
       <button class="reset" id="resetBtn">重置</button>
     </div>
@@ -128,17 +164,26 @@
 <script>
 const GAMES = ["Free Fire", "PUBG Mobile", "Call of Duty: Mobile", "PUBG Mobile Flash"];
 const GAME_CLASS = { "Free Fire": "g0", "PUBG Mobile": "g1", "Call of Duty: Mobile": "g2", "PUBG Mobile Flash": "g3" };
+const WEEKDAYS = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+const STRIP_DAYS = 16;
 
 let DATA = { items: [] };
-let state = { game: "全部", range: "all", q: "" };
+let state = { game: "全部", date: null, q: "" };
 
 function esc(s) {
   return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
-function fmtDate(d) {
-  const p = String(d).split("-");
-  return p.length === 3 ? `${p[1]}/${p[2]}` : d;
+function ymd(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function weekday(dateStr) {
+  const d = new Date(dateStr + "T00:00:00");
+  return isNaN(d) ? "" : WEEKDAYS[d.getDay()];
 }
 
 function buildGameRow() {
@@ -157,23 +202,38 @@ function refreshChips() {
   document.querySelectorAll("#gameRow .chip").forEach(el => {
     el.classList.toggle("on", state.game === el.textContent);
   });
-  document.querySelectorAll(".chip.range").forEach(el => {
-    el.classList.toggle("on", state.range === el.dataset.range);
-  });
 }
 
-function inRange(dateStr) {
-  if (state.range === "all") return true;
-  const days = state.range === "7" ? 7 : 30;
-  const d = new Date(dateStr);
-  const now = new Date();
-  const diff = (now - d) / 86400000;
-  return diff >= 0 && diff <= days;
+function renderDateStrip() {
+  const strip = document.getElementById("dateStrip");
+  const counts = {};
+  DATA.items.forEach(it => { if (it.date) counts[it.date] = (counts[it.date] || 0) + 1; });
+
+  const dates = Object.keys(counts).sort().reverse();
+  const base = dates.length ? new Date(dates[0] + "T00:00:00") : new Date();
+  const stripDates = [];
+  for (let i = 0; i < STRIP_DAYS; i++) {
+    const d = new Date(base);
+    d.setDate(d.getDate() - i);
+    stripDates.push(ymd(d));
+  }
+
+  strip.innerHTML = stripDates.map(d => {
+    const c = counts[d] || 0;
+    const shortD = d.slice(5).replace("-", ".");
+    const active = state.date === d;
+    return `
+      <div class="date-card ${active ? "active" : ""} ${c === 0 ? "empty" : ""}" data-date="${d}">
+        <div class="weekday">${weekday(d)}</div>
+        <div class="day">${shortD}</div>
+        <div class="count">${c > 0 ? c + "条" : "·"}</div>
+      </div>`;
+  }).join("");
 }
 
 function matches(it) {
   if (state.game !== "全部" && it.game !== state.game) return false;
-  if (!inRange(it.date)) return false;
+  if (state.date && it.date !== state.date) return false;
   if (state.q) {
     const hay = (it.title + " " + it.summary + " " + (it.sources || []).map(s => s.name).join(" ") + " " + it.game + " " + (it.region || "")).toLowerCase();
     if (!hay.includes(state.q.toLowerCase())) return false;
@@ -196,9 +256,10 @@ function render() {
     .slice()
     .sort((a, b) => (a.date < b.date ? 1 : -1))
     .filter(matches);
-  document.getElementById("count").textContent = `显示 ${items.length} / ${DATA.items.length} 条核实动态`;
+  const scope = state.date ? state.date : "全部日期";
+  document.getElementById("count").textContent = `显示 ${items.length} / ${DATA.items.length} 条 · 日期：${scope}`;
   if (!items.length) {
-    list.innerHTML = `<div class="empty">没有匹配的记录</div>`;
+    list.innerHTML = `<div class="empty">没有匹配的记录（可点「查看全部日期」或「重置」）</div>`;
     return;
   }
   list.innerHTML = items.map(it => `
@@ -206,7 +267,7 @@ function render() {
       <div class="top">
         <span class="badge game ${GAME_CLASS[it.game] || "g0"}">${esc(it.game)}</span>
         ${it.region ? `<span class="badge region">${esc(it.region)}</span>` : ""}
-        <span class="date">${esc(fmtDate(it.date))}</span>
+        <span class="date">${esc(it.date || "")}</span>
       </div>
       <h2>${esc(it.title)}</h2>
       <p class="summary">${esc(it.summary)}</p>
@@ -222,20 +283,33 @@ async function load() {
     document.getElementById("subtitle").innerHTML =
       `最新数据 <b>${esc(DATA.updated_at || "—")}</b> · 共收录 <b>${DATA.items.length}</b> 条核实动态 · 覆盖 ${esc((DATA.watchlist || []).join(" / "))}`;
     buildGameRow();
+    renderDateStrip();
     render();
   } catch (e) {
     document.getElementById("subtitle").textContent = "数据加载失败：" + e.message;
   }
 }
 
-document.querySelectorAll(".chip.range").forEach(el => {
-  el.onclick = () => { state.range = el.dataset.range; refreshChips(); render(); };
+document.getElementById("dateStrip").addEventListener("click", e => {
+  const card = e.target.closest(".date-card");
+  if (!card) return;
+  const d = card.dataset.date;
+  state.date = state.date === d ? null : d;
+  renderDateStrip();
+  render();
+});
+document.getElementById("allDatesBtn").addEventListener("click", () => {
+  state.date = null;
+  renderDateStrip();
+  render();
 });
 document.getElementById("q").addEventListener("input", e => { state.q = e.target.value.trim(); render(); });
 document.getElementById("resetBtn").onclick = () => {
-  state = { game: "全部", range: "all", q: "" };
+  state = { game: "全部", date: null, q: "" };
   document.getElementById("q").value = "";
-  refreshChips(); render();
+  refreshChips();
+  renderDateStrip();
+  render();
 };
 
 load();
