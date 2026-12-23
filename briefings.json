@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-17",
   "watchlist": [
     "Free Fire",
     "PUBG Mobile",
@@ -500,6 +500,128 @@
         {
           "name": "Pocket Gamer",
           "url": "https://www.pocketgamer.com/call-of-duty-mobile/winter-wasteland-season-fallout-crossover/"
+        }
+      ]
+    },
+    {
+      "game": "PUBG Mobile Flash",
+      "region": "中东+北非（摩洛哥）",
+      "date": "2026-12-07",
+      "title": "FLASH 摩洛哥双排赛",
+      "summary": "FLASH 摩洛哥双排赛（Morocco Duo Tournament）：资格赛 12/7–10、Play-ins 12/12–13（Erangel 12 局，前 4 晋级）、总决赛 12/19 线下（TDM 淘汰制，4 支双排队伍）；Flash 首发期社区赛事，PUBG Mobile / Flash 双端均可参加（官方✅（规则书）；摩洛哥属北非，为本窗口明确 MENA 区域专属 Flash 动态；场地/奖池待官方公布）",
+      "sources": [
+        {
+          "name": "Morocco 赛官方规则书",
+          "url": "https://www.scribd.com/document/1098489262/PUBGM-FLASH-Morocco-Tournament-Rulebook-pdf"
+        }
+      ]
+    },
+    {
+      "game": "Call of Duty: Mobile",
+      "region": "土耳其（全球）",
+      "date": "2026-12-09",
+      "title": "Season 11「Winter Wasteland」正式上线",
+      "summary": "Season 11「Winter Wasteland（凛冬废土）」正式上线（12/9 4PM PT / 12/10 GMT）：与《辐射》(Fallout) 联动——Verdansk 收集 Nuka-Cola 瓶盖兑换钢铁兄弟会动力甲（转管机枪/重甲/推进器）；Fallout Series Vault 12/11 开启（The Ghoul/Maximus/Lucy MacLean 皮肤）；新 8 人模式 Bounty Cashout、新武器 LM-S 射手步枪 + Shock Stick；Wasteland 141 三章任务 12/10、12/17、12/24 开章（官方✅；12/22–1/2「12 Days of Deals」圣诞特卖；土耳其无专属活动）",
+      "sources": [
+        {
+          "name": "Call of Duty 官网",
+          "url": "https://www.callofduty.com/blog/2026/12/call-of-duty-mobile-season-11-winter-wasteland"
+        },
+        {
+          "name": "使命召唤手游官网",
+          "url": "https://codm.qq.com/gicp/news/891/18968024.html"
+        },
+        {
+          "name": "Dot Esports",
+          "url": "https://dotesports.com/call-of-duty/news/cod-mobile-fallout-collab"
+        }
+      ]
+    },
+    {
+      "game": "PUBG Mobile",
+      "region": "伊拉克（全球）",
+      "date": "2026-12-11",
+      "title": "PMGC 2026 全球总决赛于伊斯坦布尔举行并收官",
+      "summary": "PMGC 2026 全球总决赛于伊斯坦布尔举行并收官：Dplus KIA 夺冠（二度世界冠军，总奖池 $300 万），土耳其 Gaming Stars 亚军、巴西 Alpha7 季军，MVP 为 Gaming Stars「Yuseph」；伊拉克两队 4K Esports（MENA 1 号种子，总第 20、$3.9 万）与 iKURD（MENA 2 号种子，$2.5 万）均止步 Gauntlet/小组阶段，未进总决赛（官方✅；伊拉克两队未进总决赛（小组/资格阶段出局））",
+      "sources": [
+        {
+          "name": "GamesPress",
+          "url": "https://www.gamespress.com/PUBG-MOBILE-REVEALS-ITS-PLANS-FOR-2027-AS-DPLUS-KIA-WINS-THE-2026-PUBG"
+        },
+        {
+          "name": "Inven Global",
+          "url": "https://labs.invenglobal.com/articles/29929/dplus-kia-crowned-pmgc-2026-champions-as-gaming-stars-yuseph-named-grand-finals-mvp"
+        },
+        {
+          "name": "Liquipedia",
+          "url": "https://liquipedia.net/pubgmobile/PUBG_Mobile_Global_Championship/2026"
+        },
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/PUBG_Mobile_Global_Championship_2026"
+        }
+      ]
+    },
+    {
+      "game": "Free Fire",
+      "region": "北非（全球）",
+      "date": "2026-12-16",
+      "title": "OB56「Winterlands: Before Dawn」正式上线",
+      "summary": "OB56「Winterlands: Before Dawn（冬日黎明）」正式上线（12/16，此前为泄漏日期，现正式确认）：雪地 Bermuda（水面结冰）、冰霜城堡（替代 Bimasakti，兼 CS 图）、Mini Yeti 捕捉、雪鸮飞行、冰霜武器；新角色 Frey（命中减伤被动，叠至 12%）；活动至 1/5（周年奖励 12/25、1/1）；12/16 起 Advanced Room Card 功能免费（官方✅；北非无专属活动）",
+      "sources": [
+        {
+          "name": "Free Fire 官网",
+          "url": "https://ff.garena.com/en/article/1761/"
+        },
+        {
+          "name": "TalkEsport",
+          "url": "https://www.talkesport.com/mobile-gaming/garena-free-fire/how-to-download-free-fire-ob56-update-check-details/"
+        },
+        {
+          "name": "BlueStacks",
+          "url": "https://www.bluestacks.com/blog/updates/garena-free-fire-max/ffm-christmas-event-guide-en.html"
+        }
+      ]
+    },
+    {
+      "game": "PUBG Mobile",
+      "region": "伊拉克（全球）",
+      "date": "2026-12-17",
+      "title": "4.7 Arctic Chronicles「Frost Festival」雪景乐园 12/17 开启",
+      "summary": "4.7 Arctic Chronicles「Frost Festival（冰雪嘉年华）」雪景乐园 12/17 开启：堆雪签到（金包）、旋转木马、冰钓、雪滑梯；Crystal Ball 道具至 1/13；Erangel Subzero（冰封艾伦格）持续至约 1/12（官方✅；GamesPress 版本文档记为 12/12 开、多数实测攻略为 12/17，取 12/17；全球节奏，伊拉克无专属活动）",
+      "sources": [
+        {
+          "name": "PUBG Mobile 官网",
+          "url": "https://www.pubgmobile.com/en/event/Break-Its-Hold/"
+        },
+        {
+          "name": "ManaBuy",
+          "url": "https://manabuy.com/blog/pubg-mobile/pubg-mobile-frost-festival-playground-2026"
+        },
+        {
+          "name": "MEmu Play",
+          "url": "https://www.memuplay.com/blog/pubg-mobile-bgmi-4-7-update.html"
+        }
+      ]
+    },
+    {
+      "game": "PUBG Mobile Flash",
+      "region": "中东+北非（全球）",
+      "date": "2026-12-17",
+      "title": "Flash 端同步 4.7 Arctic Chronicles 内容",
+      "summary": "Flash 端同步 4.7 Arctic Chronicles 内容：Erangel Subzero + Frost Festival（12/17 起）在 Flash 端同样可享；客户端已更新至 4.7.0（12/5）；Google Play「$1M Perks Station」$100 万 Play Points 奖励持续（官方✅；全球，含 Flash 玩家）",
+      "sources": [
+        {
+          "name": "GamesPress",
+          "url": "https://www.gamespress.com/PUBG-MOBILE-BRINGS-MYTHICAL-CREATURES-AND-FROZEN-ADVENTURES-TO-VERSION"
+        },
+        {
+          "name": "Inven Global",
+          "url": "https://www.invenglobal.com/articles/29506/google-play-becomes-official-partner-of-the-2026-pubg-mobile-global-championship"
+        },
+        {
+          "name": "Level Infinite 官方新闻",
+          "url": "https://press.levelinfinite.com/PUBG-MOBILE-FLASH-the-Official-Lightweight-Version-of-PUBG-MOBILE-is-N"
         }
       ]
     }

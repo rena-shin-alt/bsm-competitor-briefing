@@ -80,7 +80,7 @@ def build_title(it):
     if "Midnight Hunters" in e:
         end = ("结束" in e) or ("持续至" in it["raw_date"])
         return "版本 4.6「Midnight Hunters / Bloodline Awakening」" + ("赛季结束" if end else "模式上线")
-    if e.startswith("OB56"):
+    if e.startswith("OB56 测试服"):
         return "OB56 测试服（Advance Server）" + ("结束" if "结束" in e else "开启")
     return _mech_title(e)
 

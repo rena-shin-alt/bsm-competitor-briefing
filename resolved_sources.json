@@ -1,119 +1,382 @@
 {
   "PUBG Mobile||2026-09-10||PUBG Mobile × Lincoln「Motor Cruise」联动结束": [
-    {"name": "GGWP.ID", "url": "https://www.ggwp.id/esports/battle-royale/pubg-mobile-x-lincoln-hadir-begini-cara-dapatkan-skin-mobil-mewahnya-00-c57ll-j785yr"},
-    {"name": "GoRanked.gg", "url": "https://goranked.gg/en/news/pubg-mobile-lincoln-motor-cruise-skins-event/"},
-    {"name": "官方公众号（微信）", "url": null}
+    {
+      "name": "GGWP.ID",
+      "url": "https://www.ggwp.id/esports/battle-royale/pubg-mobile-x-lincoln-hadir-begini-cara-dapatkan-skin-mobil-mewahnya-00-c57ll-j785yr"
+    },
+    {
+      "name": "GoRanked.gg",
+      "url": "https://goranked.gg/en/news/pubg-mobile-lincoln-motor-cruise-skins-event/"
+    },
+    {
+      "name": "官方公众号（微信）",
+      "url": null
+    }
   ],
   "Call of Duty: Mobile||2026-10-15||S9「Vampires vs Werewolves」赛季上线": [
-    {"name": "DostGame", "url": "https://www.dostgame.com/en/blog/call-of-duty-mobile-sezon-9-vampirler-kurt-adamlar"},
-    {"name": "Teknoblog", "url": "https://www.teknoblog.com/call-of-duty-mobile-on-indirmeyi-aciyor"},
-    {"name": "Technopat", "url": "https://www.technopat.net/2026/10/12/call-of-duty-mobile-9-sezonda-vampirler-ve-kurtadamlar-karsi-karsiya-geliyor/"}
+    {
+      "name": "DostGame",
+      "url": "https://www.dostgame.com/en/blog/call-of-duty-mobile-sezon-9-vampirler-kurt-adamlar"
+    },
+    {
+      "name": "Teknoblog",
+      "url": "https://www.teknoblog.com/call-of-duty-mobile-on-indirmeyi-aciyor"
+    },
+    {
+      "name": "Technopat",
+      "url": "https://www.technopat.net/2026/10/12/call-of-duty-mobile-9-sezonda-vampirler-ve-kurtadamlar-karsi-karsiya-geliyor/"
+    }
   ],
   "Free Fire||2026-10-16||万圣活动「The Unseen」上线": [
-    {"name": "IDC Games", "url": "https://idcgames.com/en/free-fire/news/free-fire-turns-halloween-into-a-second-reality-with-the-unseen-2026-10-20-07-45-14133"},
-    {"name": "Pokde.Net", "url": "https://pokde.net/gaming/mobile/free-fire-the-unseen-event"},
-    {"name": "GameMarket.gg", "url": "https://gamemarket.gg/news/free-fire/free-fire-the-unseen-halloween-event-dates-rewards-free-bundle"}
+    {
+      "name": "IDC Games",
+      "url": "https://idcgames.com/en/free-fire/news/free-fire-turns-halloween-into-a-second-reality-with-the-unseen-2026-10-20-07-45-14133"
+    },
+    {
+      "name": "Pokde.Net",
+      "url": "https://pokde.net/gaming/mobile/free-fire-the-unseen-event"
+    },
+    {
+      "name": "GameMarket.gg",
+      "url": "https://gamemarket.gg/news/free-fire/free-fire-the-unseen-halloween-event-dates-rewards-free-bundle"
+    }
   ],
   "Free Fire||2026-10-16||万圣活动「Dunia Mistis / O Oculto」收尾": [
-    {"name": "Ligagame TV", "url": "https://www.ligagame.tv/free-fire/halloween-makin-seram-free-fire-buka-dunia-mistis-dengan-banyak-hadiah-gratis"},
-    {"name": "Skor.id", "url": "https://skor.id/posts/788559/free-fire-hadirkan-event-dunia-mistis-sambut-halloween-2026"},
-    {"name": "Free Fire 官网（PT）", "url": "https://ff.garena.com/pt/article/1731/"}
+    {
+      "name": "Ligagame TV",
+      "url": "https://www.ligagame.tv/free-fire/halloween-makin-seram-free-fire-buka-dunia-mistis-dengan-banyak-hadiah-gratis"
+    },
+    {
+      "name": "Skor.id",
+      "url": "https://skor.id/posts/788559/free-fire-hadirkan-event-dunia-mistis-sambut-halloween-2026"
+    },
+    {
+      "name": "Free Fire 官网（PT）",
+      "url": "https://ff.garena.com/pt/article/1731/"
+    }
   ],
   "PUBG Mobile||2026-10-16||版本 4.6「Midnight Hunters / Bloodline Awakening」模式上线": [
-    {"name": "Alkhaleej", "url": "https://www.alkhaleej.ae/2026-09-08/%D9%85%D9%86%D9%88%D8%B9%D8%A7%D8%AA/%D9%85%D8%AD%D8%B7%D8%A7%D8%AA/%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB-pubg-mobile-46-%D9%85%D8%A7-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%B9%D8%A8%D8%A9"},
-    {"name": "Follow ICT", "url": "https://followict.news/%d8%aa%d8%ad%d8%af%d9%8a%d8%ab-pubg-mobile-4-6-%d8%a5%d9%84%d9%8a%d9%83-%d9%85%d9%88%d8%b9%d8%af-%d8%a7%d9%84%d8%a5%d8%b5%d8%af%d8%a7%d8%b1-%d9%88%d8%a3%d8%a8%d8%b1%d8%b2-%d8%a7%d9%84%d8%a5%d8%b6/"}
+    {
+      "name": "Alkhaleej",
+      "url": "https://www.alkhaleej.ae/2026-09-08/%D9%85%D9%86%D9%88%D8%B9%D8%A7%D8%AA/%D9%85%D8%AD%D8%B7%D8%A7%D8%AA/%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB-pubg-mobile-46-%D9%85%D8%A7-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%B9%D8%A8%D8%A9"
+    },
+    {
+      "name": "Follow ICT",
+      "url": "https://followict.news/%d8%aa%d8%ad%d8%af%d9%8a%d8%ab-pubg-mobile-4-6-%d8%a5%d9%84%d9%8a%d9%83-%d9%85%d9%88%d8%b9%d8%af-%d8%a7%d9%84%d8%a5%d8%b5%d8%af%d8%a7%d8%b1-%d9%88%d8%a3%d8%a8%d8%b1%d8%b2-%d8%a7%d9%84%d8%a5%d8%b6/"
+    }
   ],
   "PUBG Mobile||2026-10-19||One-Punch Man 联动 Prize Path 结束": [
-    {"name": "MEmu Play", "url": "https://www.memuplay.com/blog/pubg-mobile-october-november-2026-leaks.html"},
-    {"name": "Al Ain", "url": "https://al-ain.com/article/pubg-mobile-4-6-update"}
+    {
+      "name": "MEmu Play",
+      "url": "https://www.memuplay.com/blog/pubg-mobile-october-november-2026-leaks.html"
+    },
+    {
+      "name": "Al Ain",
+      "url": "https://al-ain.com/article/pubg-mobile-4-6-update"
+    }
   ],
   "Call of Duty: Mobile||2026-10-22||活动「Haunted Hacienda」开启": [
-    {"name": "Teknoblog", "url": "https://www.teknoblog.com"}
+    {
+      "name": "Teknoblog",
+      "url": "https://www.teknoblog.com"
+    }
   ],
   "Call of Duty: Mobile||2026-10-23||活动「Call of the Dead」开启并持续": [
-    {"name": "Teknoblog", "url": "https://www.teknoblog.com"},
-    {"name": "使命召唤手游官网", "url": "https://codm.qq.com"},
-    {"name": "El Heraldo de México", "url": "https://heraldodemexico.com.mx/tecnologia/2026/10/19/call-of-duty-mobile-celebra-el-dia-de-muertos-2026-cuando-inicia-que-premios-habra-911811.html"}
+    {
+      "name": "Teknoblog",
+      "url": "https://www.teknoblog.com"
+    },
+    {
+      "name": "使命召唤手游官网",
+      "url": "https://codm.qq.com"
+    },
+    {
+      "name": "El Heraldo de México",
+      "url": "https://heraldodemexico.com.mx/tecnologia/2026/10/19/call-of-duty-mobile-celebra-el-dia-de-muertos-2026-cuando-inicia-que-premios-habra-911811.html"
+    }
   ],
   "PUBG Mobile||2026-10-25||GILT Set 2 上线": [
-    {"name": "MEmu Play", "url": "https://www.memuplay.com/blog/pubg-mobile-october-november-2026-leaks.html"}
+    {
+      "name": "MEmu Play",
+      "url": "https://www.memuplay.com/blog/pubg-mobile-october-november-2026-leaks.html"
+    }
   ],
   "Call of Duty: Mobile||2026-10-28||万圣特卖": [
-    {"name": "BlueStacks", "url": "https://www.bluestacks.com/pt-br/blog/updates/call-of-duty-mobile/codm-halloween-update-ptbr.html"}
+    {
+      "name": "BlueStacks",
+      "url": "https://www.bluestacks.com/pt-br/blog/updates/call-of-duty-mobile/codm-halloween-update-ptbr.html"
+    }
   ],
   "Free Fire||2026-11-01||Booyah Pass+ Magma 主题 Faded Wheel": [
-    {"name": "NovaTopup", "url": "https://www.novatopup.com/blog/free-fire-november-2026-event-calendar-leaks"}
+    {
+      "name": "NovaTopup",
+      "url": "https://www.novatopup.com/blog/free-fire-november-2026-event-calendar-leaks"
+    }
   ],
   "Free Fire||2026-11-02||Evo Vault 上线": [
-    {"name": "PCQuest", "url": "https://www.pcquest.com/gaming/free-fire-max-evo-vault-event-november-2026-how-to-get-awm-cosmic-pulse-12778315"},
-    {"name": "NovaTopup", "url": "https://www.novatopup.com/blog/free-fire-november-2026-event-calendar-leaks"}
+    {
+      "name": "PCQuest",
+      "url": "https://www.pcquest.com/gaming/free-fire-max-evo-vault-event-november-2026-how-to-get-awm-cosmic-pulse-12778315"
+    },
+    {
+      "name": "NovaTopup",
+      "url": "https://www.novatopup.com/blog/free-fire-november-2026-event-calendar-leaks"
+    }
   ],
   "Free Fire||2026-11-06||Storm Arena 活动上线 + FFWS Global Finals 2026": [
-    {"name": "Medcom.id", "url": "https://medcom.id/teknologi/game/ybDypZpk-free-fire-rilis-event-storm-arena-6-november-sambut-ffws-global-finals-2026"},
-    {"name": "Suara Sumut", "url": "https://sumut.suara.com"}
+    {
+      "name": "Medcom.id",
+      "url": "https://medcom.id/teknologi/game/ybDypZpk-free-fire-rilis-event-storm-arena-6-november-sambut-ffws-global-finals-2026"
+    },
+    {
+      "name": "Suara Sumut",
+      "url": "https://sumut.suara.com"
+    }
   ],
   "PUBG Mobile||2026-11-10||版本 4.6「Midnight Hunters / Bloodline Awakening」赛季结束": [
-    {"name": "Alkhaleej", "url": "https://www.alkhaleej.ae/2026-09-08/%D9%85%D9%86%D9%88%D8%B9%D8%A7%D8%AA/%D9%85%D8%AD%D8%B7%D8%A7%D8%AA/%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB-pubg-mobile-46-%D9%85%D8%A7-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%B9%D8%A8%D8%A9"},
-    {"name": "Sada Elomma", "url": "https://www.sadaelomma.com/2026/09/46.html"}
+    {
+      "name": "Alkhaleej",
+      "url": "https://www.alkhaleej.ae/2026-09-08/%D9%85%D9%86%D9%88%D8%B9%D8%A7%D8%AA/%D9%85%D8%AD%D8%B7%D8%A7%D8%AA/%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB-pubg-mobile-46-%D9%85%D8%A7-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF-%D9%81%D9%8A-%D8%A7%D9%84%D9%84%D8%B9%D8%A8%D8%A9"
+    },
+    {
+      "name": "Sada Elomma",
+      "url": "https://www.sadaelomma.com/2026/09/46.html"
+    }
   ],
   "Call of Duty: Mobile||2026-11-12||Season 10「Verdansk + 7 周年」上线": [
-    {"name": "Teknoblog", "url": "https://teknoblog.com"},
-    {"name": "DostGame", "url": "https://www.dostgame.com/en/blog/call-of-duty-mobile-sezon-10-verdansk-7-yil-donumu"},
-    {"name": "GamerPapers", "url": "https://en.gamerpapers.com/cod-mobile-season-10-verdansk-7th-anniversary/"}
+    {
+      "name": "Teknoblog",
+      "url": "https://teknoblog.com"
+    },
+    {
+      "name": "DostGame",
+      "url": "https://www.dostgame.com/en/blog/call-of-duty-mobile-sezon-10-verdansk-7-yil-donumu"
+    },
+    {
+      "name": "GamerPapers",
+      "url": "https://en.gamerpapers.com/cod-mobile-season-10-verdansk-7th-anniversary/"
+    }
   ],
   "PUBG Mobile||2026-11-12||4.7「Arctic Chronicles」更新上线": [
-    {"name": "Akhbar Al-Iraq", "url": "https://akhbar-aliraq.com/%d8%a8%d8%a8%d8%ac%d9%8a-%d9%85%d9%88%d8%a8%d8%a7%d9%8a%d9%84-%d8%aa%d8%ac%d9%84%d8%a8-%d9%85%d8%ae%d9%84%d9%88%d9%82%d8%a7%d8%aa-%d8%a3%d8%b3%d8%b7%d9%88%d8%b1%d9%8a%d8%a9-%d9%88%d9%85%d8%ba%d8%a7-2/"}
+    {
+      "name": "Akhbar Al-Iraq",
+      "url": "https://akhbar-aliraq.com/%d8%a8%d8%a8%d8%ac%d9%8a-%d9%85%d9%88%d8%a8%d8%a7%d9%8a%d9%84-%d8%aa%d8%ac%d9%84%d8%a8-%d9%85%d8%ae%d9%84%d9%88%d9%82%d8%a7%d8%aa-%d8%a3%d8%b3%d8%b7%d9%88%d8%b1%d9%8a%d8%a9-%d9%88%d9%85%d8%ba%d8%a7-2/"
+    }
   ],
   "Free Fire||2026-11-13||OB56 测试服（Advance Server）开启": [
-    {"name": "Free Fire Community", "url": "https://www.freefirecommunity.com/question/how-do-i-register-for-the-free-fire-advance-server-1796243982750"},
-    {"name": "TalkEsport", "url": "https://www.talkesport.com/news/free-fire-ob56-advance-server-release-window-and-other-details/"}
+    {
+      "name": "Free Fire Community",
+      "url": "https://www.freefirecommunity.com/question/how-do-i-register-for-the-free-fire-advance-server-1796243982750"
+    },
+    {
+      "name": "TalkEsport",
+      "url": "https://www.talkesport.com/news/free-fire-ob56-advance-server-release-window-and-other-details/"
+    }
   ],
   "PUBG Mobile Flash||2026-11-13||Flash 全球上线：MENA 营销与素材量": [
-    {"name": "GamesPress", "url": "https://www.gamespress.com/PUBG-MOBILE-FLASH-LAUNCHES-WORLDWIDE-BRINGING-THE-ORIGI-Level-In-19841"},
-    {"name": "Daily Post Nigeria", "url": "https://dailypost.ng/2026/11/13/pubg-mobile-teams-up-with-davido-as-pubg-mobile-flash-takes-world-class-gaming-to-more-players/"},
-    {"name": "Legit.ng", "url": "https://www.legit.ng/entertainment/music/1741285-davido-joins-forces-pubg-mobile-pubg-mobile-flash-launches-worldwide/"},
-    {"name": "TechNews Kenya", "url": "https://technews.co.ke/article/davido-joins-pubg-mobile-in-push-to-expand-mobile-gaming-access"},
-    {"name": "广大大（素材直采）", "url": null}
+    {
+      "name": "GamesPress",
+      "url": "https://www.gamespress.com/PUBG-MOBILE-FLASH-LAUNCHES-WORLDWIDE-BRINGING-THE-ORIGI-Level-In-19841"
+    },
+    {
+      "name": "Daily Post Nigeria",
+      "url": "https://dailypost.ng/2026/11/13/pubg-mobile-teams-up-with-davido-as-pubg-mobile-flash-takes-world-class-gaming-to-more-players/"
+    },
+    {
+      "name": "Legit.ng",
+      "url": "https://www.legit.ng/entertainment/music/1741285-davido-joins-forces-pubg-mobile-pubg-mobile-flash-launches-worldwide/"
+    },
+    {
+      "name": "TechNews Kenya",
+      "url": "https://technews.co.ke/article/davido-joins-pubg-mobile-in-push-to-expand-mobile-gaming-access"
+    },
+    {
+      "name": "广大大（素材直采）",
+      "url": null
+    }
   ],
   "PUBG Mobile Flash||2026-11-13||Flash 全球上线：轻量客户端规格与互通": [
-    {"name": "Android Central", "url": "https://www.androidcentral.com/gaming/android-games/low-storage-space-doesnt-mean-no-gaming-this-new-version-of-pubg-mobile-is-under-1gb-bringing-one-of-the-worlds-most-popular-mobile-games-to-more-players"},
-    {"name": "MonsterVine", "url": "https://monstervine.com/2026/11/pubg-mobile-flash-launch-download-crossplay/"},
-    {"name": "IGN Italia", "url": "https://it.ign.com/playerunknowns-battlegrounds/229180/pubg-mobile-flash-arriva-il-13-novembre-su-ios-e-android-e-la-versione-leggera-del-battle-royale"},
-    {"name": "MEmu Play", "url": "https://www.memuplay.com/how-to-play-pubg-mobile-light-on-pc.html"}
+    {
+      "name": "Android Central",
+      "url": "https://www.androidcentral.com/gaming/android-games/low-storage-space-doesnt-mean-no-gaming-this-new-version-of-pubg-mobile-is-under-1gb-bringing-one-of-the-worlds-most-popular-mobile-games-to-more-players"
+    },
+    {
+      "name": "MonsterVine",
+      "url": "https://monstervine.com/2026/11/pubg-mobile-flash-launch-download-crossplay/"
+    },
+    {
+      "name": "IGN Italia",
+      "url": "https://it.ign.com/playerunknowns-battlegrounds/229180/pubg-mobile-flash-arriva-il-13-novembre-su-ios-e-android-e-la-versione-leggera-del-battle-royale"
+    },
+    {
+      "name": "MEmu Play",
+      "url": "https://www.memuplay.com/how-to-play-pubg-mobile-light-on-pc.html"
+    }
   ],
   "PUBG Mobile||2026-11-16||Cyber Week 商店活动": [
-    {"name": "GamesPress", "url": "https://www.gamespress.com/PUBG-MOBILE-BRINGS-MYTHICAL-CREATURES-AND-FROZEN-ADVENTURES-TO-VERSION"}
+    {
+      "name": "GamesPress",
+      "url": "https://www.gamespress.com/PUBG-MOBILE-BRINGS-MYTHICAL-CREATURES-AND-FROZEN-ADVENTURES-TO-VERSION"
+    }
   ],
   "PUBG Mobile||2026-11-20||Godzilla 联动回归": [
-    {"name": "GamesPress", "url": "https://www.gamespress.com/PUBG-MOBILE-BRINGS-MYTHICAL-CREATURES-AND-FROZEN-ADVENTURES-TO-VERSION"},
-    {"name": "The Gaming Diary", "url": "https://thegamingdiary.com"}
+    {
+      "name": "GamesPress",
+      "url": "https://www.gamespress.com/PUBG-MOBILE-BRINGS-MYTHICAL-CREATURES-AND-FROZEN-ADVENTURES-TO-VERSION"
+    },
+    {
+      "name": "The Gaming Diary",
+      "url": "https://thegamingdiary.com"
+    }
   ],
   "PUBG Mobile Flash||2026-11-25||Greatwolf Fenrir 黄金系列套装上线，Flash 端同样可享": [
-    {"name": "SportsDunia", "url": "https://www.sportsdunia.com/gaming/pubg-mobile-new-gilt-series-greatwolf-fenrir-set"}
+    {
+      "name": "SportsDunia",
+      "url": "https://www.sportsdunia.com/gaming/pubg-mobile-new-gilt-series-greatwolf-fenrir-set"
+    }
   ],
   "PUBG Mobile Flash||2026-11-25||Google Play 成为 PMGC 2026 官方合作伙伴，推出「$1M Perks Station」": [
-    {"name": "Inven Global", "url": "https://www.invenglobal.com/articles/29506/google-play-becomes-official-partner-of-the-2026-pubg-mobile-global-championship"},
-    {"name": "Insider Gaming", "url": "https://insider-gaming.com/pubg-mobile-google-play-points/"}
+    {
+      "name": "Inven Global",
+      "url": "https://www.invenglobal.com/articles/29506/google-play-becomes-official-partner-of-the-2026-pubg-mobile-global-championship"
+    },
+    {
+      "name": "Insider Gaming",
+      "url": "https://insider-gaming.com/pubg-mobile-google-play-points/"
+    }
   ],
   "Free Fire||2026-11-26||OB56 测试服（Advance Server）结束": [
-    {"name": "Free Fire Community", "url": "https://www.freefirecommunity.com/question/how-do-i-register-for-the-free-fire-advance-server-1796243982750"},
-    {"name": "BlueStacks", "url": "https://www.bluestacks.com/blog/updates/free-fire-battlegrounds/ff-ob56-update-top-10-changes-en.html"},
-    {"name": "Gadgets Now", "url": "https://gadgetsnow.indiatimes.com"}
+    {
+      "name": "Free Fire Community",
+      "url": "https://www.freefirecommunity.com/question/how-do-i-register-for-the-free-fire-advance-server-1796243982750"
+    },
+    {
+      "name": "BlueStacks",
+      "url": "https://www.bluestacks.com/blog/updates/free-fire-battlegrounds/ff-ob56-update-top-10-changes-en.html"
+    },
+    {
+      "name": "Gadgets Now",
+      "url": "https://gadgetsnow.indiatimes.com"
+    }
   ],
   "PUBG Mobile||2026-11-26||Ferrari SF-25 上线 WOW 模式": [
-    {"name": "GamesPress", "url": "https://www.gamespress.com/PUBG-MOBILE-BRINGS-MYTHICAL-CREATURES-AND-FROZEN-ADVENTURES-TO-VERSION"}
+    {
+      "name": "GamesPress",
+      "url": "https://www.gamespress.com/PUBG-MOBILE-BRINGS-MYTHICAL-CREATURES-AND-FROZEN-ADVENTURES-TO-VERSION"
+    }
   ],
   "PUBG Mobile||2026-11-26||PMGC 2026 全球总决赛赛程进行中": [
-    {"name": "Sportskeeda", "url": "https://www.sportskeeda.com/esports/news-how-watch-pmgc-2026-grand-finals"},
-    {"name": "Liquipedia", "url": "https://liquipedia.net/pubgmobile/PUBG_Mobile_Global_Championship/2026"},
-    {"name": "GamesMEA", "url": "https://gamesmea.com"}
+    {
+      "name": "Sportskeeda",
+      "url": "https://www.sportskeeda.com/esports/news-how-watch-pmgc-2026-grand-finals"
+    },
+    {
+      "name": "Liquipedia",
+      "url": "https://liquipedia.net/pubgmobile/PUBG_Mobile_Global_Championship/2026"
+    },
+    {
+      "name": "GamesMEA",
+      "url": "https://gamesmea.com"
+    }
   ],
   "PUBG Mobile||2026-12-03||4.7 Arctic Chronicles「Erangel Subzero」模式上线": [
-    {"name": "PUBG Mobile 官网", "url": "https://www.pubgmobile.com/en/event/Break-Its-Hold/"}
+    {
+      "name": "PUBG Mobile 官网",
+      "url": "https://www.pubgmobile.com/en/event/Break-Its-Hold/"
+    }
   ],
   "Call of Duty: Mobile||2026-12-04||Season 11「Winter Wasteland」官宣": [
-    {"name": "Call of Duty 官网", "url": "https://www.callofduty.com/blog/2026/12/call-of-duty-mobile-season-11-winter-wasteland"},
-    {"name": "Dot Esports", "url": "https://dotesports.com/call-of-duty/news/cod-mobile-fallout-collab"},
-    {"name": "Pocket Gamer", "url": "https://www.pocketgamer.com/call-of-duty-mobile/winter-wasteland-season-fallout-crossover/"}
+    {
+      "name": "Call of Duty 官网",
+      "url": "https://www.callofduty.com/blog/2026/12/call-of-duty-mobile-season-11-winter-wasteland"
+    },
+    {
+      "name": "Dot Esports",
+      "url": "https://dotesports.com/call-of-duty/news/cod-mobile-fallout-collab"
+    },
+    {
+      "name": "Pocket Gamer",
+      "url": "https://www.pocketgamer.com/call-of-duty-mobile/winter-wasteland-season-fallout-crossover/"
+    }
+  ],
+  "Call of Duty: Mobile||2026-12-09||Season 11「Winter Wasteland」正式上线": [
+    {
+      "name": "Call of Duty 官网",
+      "url": "https://www.callofduty.com/blog/2026/12/call-of-duty-mobile-season-11-winter-wasteland"
+    },
+    {
+      "name": "使命召唤手游官网",
+      "url": "https://codm.qq.com/gicp/news/891/18968024.html"
+    },
+    {
+      "name": "Dot Esports",
+      "url": "https://dotesports.com/call-of-duty/news/cod-mobile-fallout-collab"
+    }
+  ],
+  "PUBG Mobile||2026-12-11||PMGC 2026 全球总决赛于伊斯坦布尔举行并收官": [
+    {
+      "name": "GamesPress",
+      "url": "https://www.gamespress.com/PUBG-MOBILE-REVEALS-ITS-PLANS-FOR-2027-AS-DPLUS-KIA-WINS-THE-2026-PUBG"
+    },
+    {
+      "name": "Inven Global",
+      "url": "https://labs.invenglobal.com/articles/29929/dplus-kia-crowned-pmgc-2026-champions-as-gaming-stars-yuseph-named-grand-finals-mvp"
+    },
+    {
+      "name": "Liquipedia",
+      "url": "https://liquipedia.net/pubgmobile/PUBG_Mobile_Global_Championship/2026"
+    },
+    {
+      "name": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/PUBG_Mobile_Global_Championship_2026"
+    }
+  ],
+  "PUBG Mobile||2026-12-17||4.7 Arctic Chronicles「Frost Festival」雪景乐园 12/17 开启": [
+    {
+      "name": "PUBG Mobile 官网",
+      "url": "https://www.pubgmobile.com/en/event/Break-Its-Hold/"
+    },
+    {
+      "name": "ManaBuy",
+      "url": "https://manabuy.com/blog/pubg-mobile/pubg-mobile-frost-festival-playground-2026"
+    },
+    {
+      "name": "MEmu Play",
+      "url": "https://www.memuplay.com/blog/pubg-mobile-bgmi-4-7-update.html"
+    }
+  ],
+  "Free Fire||2026-12-16||OB56「Winterlands: Before Dawn」正式上线": [
+    {
+      "name": "Free Fire 官网",
+      "url": "https://ff.garena.com/en/article/1761/"
+    },
+    {
+      "name": "TalkEsport",
+      "url": "https://www.talkesport.com/mobile-gaming/garena-free-fire/how-to-download-free-fire-ob56-update-check-details/"
+    },
+    {
+      "name": "BlueStacks",
+      "url": "https://www.bluestacks.com/blog/updates/garena-free-fire-max/ffm-christmas-event-guide-en.html"
+    }
+  ],
+  "PUBG Mobile Flash||2026-12-07||FLASH 摩洛哥双排赛": [
+    {
+      "name": "Morocco 赛官方规则书",
+      "url": "https://www.scribd.com/document/1098489262/PUBGM-FLASH-Morocco-Tournament-Rulebook-pdf"
+    }
+  ],
+  "PUBG Mobile Flash||2026-12-17||Flash 端同步 4.7 Arctic Chronicles 内容": [
+    {
+      "name": "GamesPress",
+      "url": "https://www.gamespress.com/PUBG-MOBILE-BRINGS-MYTHICAL-CREATURES-AND-FROZEN-ADVENTURES-TO-VERSION"
+    },
+    {
+      "name": "Inven Global",
+      "url": "https://www.invenglobal.com/articles/29506/google-play-becomes-official-partner-of-the-2026-pubg-mobile-global-championship"
+    },
+    {
+      "name": "Level Infinite 官方新闻",
+      "url": "https://press.levelinfinite.com/PUBG-MOBILE-FLASH-the-Official-Lightweight-Version-of-PUBG-MOBILE-is-N"
+    }
   ]
 }
