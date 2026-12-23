@@ -24,7 +24,7 @@ DOMAIN_MAP = {
     "teknoblog": "teknoblog.com", "technopat": "technopat.net",
     "memuplay": "memuplay.com", "novatopup": "novatopup.com",
     "bluestacks": "bluestacks.com", "idcgames": "idcgames.com",
-    "pokde": "pokde.net", "heraldodemexico": "heraldodemexico.com",
+    "pokde": "pokde.net", "heraldodemexico": "heraldodemexico.com.mx",
     "weixin": "weixin.qq.com",
 }
 TOOL_MARKERS = ["广大大", "first_seen", "公众号"]
