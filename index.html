@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloodstrike 竞品动态看板</title>
+<style>
+  :root {
+    --bg: #f4f5f7;
+    --card: #ffffff;
+    --ink: #1a1d24;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --accent: #2563eb;
+    --shadow: 0 1px 3px rgba(16,24,40,.06), 0 1px 2px rgba(16,24,40,.04);
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1117;
+      --card: #161b22;
+      --ink: #e6edf3;
+      --muted: #8b949e;
+      --line: #21262d;
+      --accent: #58a6ff;
+      --shadow: 0 1px 3px rgba(0,0,0,.4);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 28px 16px 60px; }
+  header { margin-bottom: 20px; }
+  h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: .5px; }
+  .sub { color: var(--muted); font-size: 13.5px; }
+  .sub b { color: var(--ink); font-weight: 600; }
+
+  .controls {
+    position: sticky; top: 0; z-index: 5;
+    background: var(--bg);
+    padding: 10px 0 12px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 18px;
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .row + .row { margin-top: 10px; }
+  .chip {
+    border: 1px solid var(--line); background: var(--card); color: var(--muted);
+    padding: 5px 13px; border-radius: 999px; font-size: 13px; cursor: pointer;
+    transition: all .15s; user-select: none;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--ink); }
+  .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .chip.game.on.g0 { background: #ff5a1f; border-color: #ff5a1f; }
+  .chip.game.on.g1 { background: #2f80ed; border-color: #2f80ed; }
+  .chip.game.on.g2 { background: #27ae60; border-color: #27ae60; }
+  .chip.game.on.g3 { background: #00b8a9; border-color: #00b8a9; }
+  .chip.game.on.g0, .chip.game.on.g1, .chip.game.on.g2, .chip.game.on.g3 { color: #fff; }
+  input[type=search] {
+    flex: 1; min-width: 200px;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    padding: 7px 13px; border-radius: 10px; font-size: 14px; outline: none;
+  }
+  input[type=search]:focus { border-color: var(--accent); }
+  .reset { color: var(--muted); font-size: 13px; cursor: pointer; border: none; background: none; }
+  .reset:hover { color: var(--accent); }
+
+  .count { color: var(--muted); font-size: 12.5px; margin-bottom: 12px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 16px 18px; margin-bottom: 14px; box-shadow: var(--shadow);
+  }
+  .card .top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .badge {
+    display: inline-block; padding: 2px 10px; border-radius: 6px; font-size: 12px;
+    font-weight: 600; color: #fff; white-space: nowrap;
+  }
+  .badge.game.g0 { background: #ff5a1f; }
+  .badge.game.g1 { background: #2f80ed; }
+  .badge.game.g2 { background: #27ae60; }
+  .badge.game.g3 { background: #00b8a9; }
+  .badge.region { background: var(--ink); opacity: .82; font-weight: 500; }
+  .date { margin-left: auto; color: var(--muted); font-size: 12.5px; }
+  .card h2 { font-size: 16.5px; margin: 0 0 8px; font-weight: 600; }
+  .card .summary { font-size: 14px; color: var(--ink); margin: 0 0 12px; }
+  .sources { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+  .sources .label { font-size: 12px; color: var(--muted); }
+  .src { font-size: 12.5px; }
+  a.src { color: var(--accent); text-decoration: none; }
+  a.src:hover { text-decoration: underline; }
+  span.src.text { color: var(--muted); }
+  footer { color: var(--muted); font-size: 12px; margin-top: 30px; text-align: center; }
+  .empty { color: var(--muted); text-align: center; padding: 50px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🎮 Bloodstrike 竞品动态看板</h1>
+    <div class="sub" id="subtitle">加载中…</div>
+  </header>
+
+  <div class="controls">
+    <div class="row" id="gameRow"></div>
+    <div class="row">
+      <div class="chip range on" data-range="all">全部时间</div>
+      <div class="chip range" data-range="7">近 7 天</div>
+      <div class="chip range" data-range="30">近 30 天</div>
+      <input type="search" id="q" placeholder="搜索标题 / 摘要 / 来源…">
+      <button class="reset" id="resetBtn">重置</button>
+    </div>
+  </div>
+
+  <div class="count" id="count"></div>
+  <div id="list"></div>
+
+  <footer>
+    来源为采集时记录的媒体 / 官方站点，链接指向具体文章（个别冷门来源为站点首页）。数据仅供内部参考，请以官方公告为准。
+  </footer>
+</div>
+
+<script>
+const GAMES = ["Free Fire", "PUBG Mobile", "Call of Duty: Mobile", "PUBG Mobile Flash"];
+const GAME_CLASS = { "Free Fire": "g0", "PUBG Mobile": "g1", "Call of Duty: Mobile": "g2", "PUBG Mobile Flash": "g3" };
+
+let DATA = { items: [] };
+let state = { game: "全部", range: "all", q: "" };
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function fmtDate(d) {
+  const p = String(d).split("-");
+  return p.length === 3 ? `${p[1]}/${p[2]}` : d;
+}
+
+function buildGameRow() {
+  const row = document.getElementById("gameRow");
+  row.innerHTML = "";
+  ["全部", ...GAMES].forEach((g, i) => {
+    const c = document.createElement("div");
+    c.className = "chip game" + (g !== "全部" ? " " + GAME_CLASS[g] : "") + (state.game === g ? " on" : "");
+    c.textContent = g;
+    c.onclick = () => { state.game = g; refreshChips(); render(); };
+    row.appendChild(c);
+  });
+}
+
+function refreshChips() {
+  document.querySelectorAll("#gameRow .chip").forEach(el => {
+    el.classList.toggle("on", state.game === el.textContent);
+  });
+  document.querySelectorAll(".chip.range").forEach(el => {
+    el.classList.toggle("on", state.range === el.dataset.range);
+  });
+}
+
+function inRange(dateStr) {
+  if (state.range === "all") return true;
+  const days = state.range === "7" ? 7 : 30;
+  const d = new Date(dateStr);
+  const now = new Date();
+  const diff = (now - d) / 86400000;
+  return diff >= 0 && diff <= days;
+}
+
+function matches(it) {
+  if (state.game !== "全部" && it.game !== state.game) return false;
+  if (!inRange(it.date)) return false;
+  if (state.q) {
+    const hay = (it.title + " " + it.summary + " " + (it.sources || []).map(s => s.name).join(" ") + " " + it.game + " " + (it.region || "")).toLowerCase();
+    if (!hay.includes(state.q.toLowerCase())) return false;
+  }
+  return true;
+}
+
+function renderSources(sources) {
+  if (!sources || !sources.length) return "";
+  const parts = sources.map(s => {
+    if (s.url) return `<a class="src" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)}</a>`;
+    return `<span class="src text">${esc(s.name)}</span>`;
+  });
+  return `<div class="sources"><span class="label">来源</span>${parts.join("")}</div>`;
+}
+
+function render() {
+  const list = document.getElementById("list");
+  const items = DATA.items
+    .slice()
+    .sort((a, b) => (a.date < b.date ? 1 : -1))
+    .filter(matches);
+  document.getElementById("count").textContent = `显示 ${items.length} / ${DATA.items.length} 条核实动态`;
+  if (!items.length) {
+    list.innerHTML = `<div class="empty">没有匹配的记录</div>`;
+    return;
+  }
+  list.innerHTML = items.map(it => `
+    <div class="card">
+      <div class="top">
+        <span class="badge game ${GAME_CLASS[it.game] || "g0"}">${esc(it.game)}</span>
+        ${it.region ? `<span class="badge region">${esc(it.region)}</span>` : ""}
+        <span class="date">${esc(fmtDate(it.date))}</span>
+      </div>
+      <h2>${esc(it.title)}</h2>
+      <p class="summary">${esc(it.summary)}</p>
+      ${renderSources(it.sources)}
+    </div>
+  `).join("");
+}
+
+async function load() {
+  try {
+    const r = await fetch("briefings.json?t=" + Date.now());
+    DATA = await r.json();
+    document.getElementById("subtitle").innerHTML =
+      `最新数据 <b>${esc(DATA.updated_at || "—")}</b> · 共收录 <b>${DATA.items.length}</b> 条核实动态 · 覆盖 ${esc((DATA.watchlist || []).join(" / "))}`;
+    buildGameRow();
+    render();
+  } catch (e) {
+    document.getElementById("subtitle").textContent = "数据加载失败：" + e.message;
+  }
+}
+
+document.querySelectorAll(".chip.range").forEach(el => {
+  el.onclick = () => { state.range = el.dataset.range; refreshChips(); render(); };
+});
+document.getElementById("q").addEventListener("input", e => { state.q = e.target.value.trim(); render(); });
+document.getElementById("resetBtn").onclick = () => {
+  state = { game: "全部", range: "all", q: "" };
+  document.getElementById("q").value = "";
+  refreshChips(); render();
+};
+
+load();
+</script>
+</body>
+</html>
