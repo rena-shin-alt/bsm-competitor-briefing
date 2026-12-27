@@ -12,7 +12,7 @@ Bloodstrike 竞品动态看板 —— 数据构建脚本（机械提取，可反
 import os, re, json, glob
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC_DIR = os.path.join(HERE, "..", "BSM- ingame event&competitor movement")
+SRC_DIR = os.path.join(HERE, "data")
 RESOLVED_FILE = os.path.join(HERE, "resolved_sources.json")
 OUT_JSON = os.path.join(HERE, "briefings.json")
 YEAR = 2026

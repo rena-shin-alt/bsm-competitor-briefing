@@ -15,22 +15,33 @@
 - `briefings.json` —— 数据(由脚本生成,勿手改)。
 - `build_briefings.py` —— 数据构建脚本(读 xlsx → 去重 → 合并精确来源 → 输出 `briefings.json`)。
 - `resolved_sources.json` —— 精确来源映射(条目 key → 具体文章链接,一次性查证产出)。
-- `update.sh` —— 一键刷新脚本(重跑脚本 → 提交 → 推送)。
+- `data/` —— 采集表目录(所有 `竞品动态_*.xlsx` 放这里,脚本从这里读)。
+- `.github/workflows/update.yml` —— 自动刷新工作流(每天定时 + 上传 data/** 即触发)。
+- `update.sh` —— 本地一键刷新脚本(重跑脚本 → 提交 → 推送),和上面的 GitHub Actions 二选一即可。
 
-## 刷新数据
+## 刷新数据(两种方式)
 
-以后追加新一期采集表,两步:
+### 方式一:自动(推荐)
+
+每天 GitHub 会定时跑一遍刷新;此外**只要往 `data/` 里上传/提交新的 `竞品动态_*.xlsx`,就会立即触发重建**。
+之后刷新网页(`https://rena-shin-alt.github.io/bsm-competitor-briefing/`)即是最新,无需本地任何命令。
 
 ```bash
-# 1. 把新 xlsx 放进 BSM- ingame event&competitor movement/ 目录
-#    (文件名保持 竞品动态_*.xlsx 格式)
+# 直接把新一期 xlsx 放进 data/ 并推上去即可,其余全自动
+cp "新一期竞品动态_*.xlsx" data/
+git add data/ && git commit -m "新增一期竞品动态" && git push
+```
 
-# 2. 一键刷新
+### 方式二:本地手动
+
+```bash
 cd competitor-briefing
 ./update.sh
 ```
 
-`update.sh` 会自动:重跑 `build_briefings.py` → 提交 → 推送(commit message 带最新日期),推送后 GitHub Pages 自动重新发布,线上即刻生效。无变更时自动跳过提交。
+两种方式本质相同:重跑 `build_briefings.py`(读 `data/` 下所有 xlsx → 去重 → 合并精确来源 → 输出 `briefings.json`)→ 提交 → 推送,推送后 GitHub Pages 自动重新发布。无变更时自动跳过提交。
+
+> 注意:「有哪些新动态」这一步仍需人工调研 + 逐条核实来源,自动化只覆盖「表格 → 线上看板」这一段。
 
 ## 精确来源链接
 

@@ -1,0 +1,42 @@
+name: Refresh briefings
+
+on:
+  schedule:
+    # 每天 UTC 01:17（≈ 北京时间 09:17）自动跑一遍
+    - cron: "17 1 * * *"
+  workflow_dispatch: {}
+  push:
+    paths:
+      - "data/**"
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install openpyxl
+        run: pip install --quiet openpyxl
+
+      - name: Rebuild briefings.json
+        run: python3 build_briefings.py
+
+      - name: Commit & push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- briefings.json; then
+            echo "briefings.json 无变化，跳过提交"
+            exit 0
+          fi
+          UPDATED=$(python3 -c "import json;print(json.load(open('briefings.json'))['updated_at'])")
+          git add briefings.json
+          git commit -m "自动刷新竞品动态数据（至 ${UPDATED}）"
+          git push
