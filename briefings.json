@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17",
+  "updated_at": "2026-12-31",
   "watchlist": [
     "Free Fire",
     "PUBG Mobile",
@@ -622,6 +622,48 @@
         {
           "name": "Level Infinite 官方新闻",
           "url": "https://press.levelinfinite.com/PUBG-MOBILE-FLASH-the-Official-Lightweight-Version-of-PUBG-MOBILE-is-N"
+        }
+      ]
+    },
+    {
+      "game": "Call of Duty: Mobile",
+      "region": "土耳其（全球）",
+      "date": "2026-12-22",
+      "title": "12 Days of Deals 圣诞特卖上线",
+      "summary": "12 Days of Deals 圣诞特卖上线（12/22 起，至 1/2）：商店 Draws / 宝箱 / Bundle 限时折扣；Ghost – Loose Ends 捆绑包限时返场；Xmas 限定卡牌活动（折扣购买 Xmas Card Token，可用于 Jingle Jingle、Holiday Cheer 返场转盘及新 Iron Saint 转盘）（官方✅；土耳其无专属活动）",
+      "sources": [
+        {
+          "name": "Call of Duty 官网",
+          "url": "https://www.callofduty.com/blog/2026/12/call-of-duty-mobile-season-11-winter-wasteland"
+        },
+        {
+          "name": "GameMarket.gg",
+          "url": "https://gamemarket.gg/news/call-of-duty-mobile/what-s-on-sale-in-codm-12-days-of-deals-and-is-it-worth-it"
+        },
+        {
+          "name": "IQMOD",
+          "url": "https://iqmod.me/news/cod-mobile-12-days-of-deals-december-22-ghost-loose-ends"
+        }
+      ]
+    },
+    {
+      "game": "PUBG Mobile",
+      "region": "伊拉克（全球）",
+      "date": "2026-12-31",
+      "title": "New Year 2027 跨年活动",
+      "summary": "New Year 2027 跨年活动（4.7 版本内，12/31 20:00 服务器当地）：天空出现巨型新年倒计时 + 午夜烟花秀；新年烟花发射器可自行燃放；Erangel / Livik 音乐喷泉随新年音乐律动；覆盖 Erangel、Livik、Miramar、Sanhok、Karakin、Nusa、Brainrot 等多图（官方✅（GamesPress 4.7 版本文档）；为 4.7 预告口径、12/31 起；伊拉克无专属活动）",
+      "sources": [
+        {
+          "name": "GamesPress",
+          "url": "https://www.gamespress.com/PUBG-MOBILE-BRINGS-MYTHICAL-CREATURES-AND-FROZEN-ADVENTURES-TO-VERSION"
+        },
+        {
+          "name": "TapTap",
+          "url": "https://www.taptap.cn/moment/881147825243553801"
+        },
+        {
+          "name": "16score",
+          "url": "https://www.16score.com/bgmi/bgmi-snow-festival-2026-crystal-ball-new-year-dates"
         }
       ]
     }
