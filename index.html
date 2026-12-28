@@ -142,7 +142,7 @@
     <div class="date-section">
       <div class="date-header">
         <span class="date-hint">按日期筛选（再次点击当前日期可取消单日筛选）</span>
-        <button class="btn-ghost" id="allDatesBtn">查看全部日期</button>
+        <button class="btn-ghost" id="allDatesBtn">清除日期筛选</button>
       </div>
       <div class="date-strip" id="dateStrip"></div>
     </div>
@@ -165,20 +165,12 @@
 const GAMES = ["Free Fire", "PUBG Mobile", "Call of Duty: Mobile", "PUBG Mobile Flash"];
 const GAME_CLASS = { "Free Fire": "g0", "PUBG Mobile": "g1", "Call of Duty: Mobile": "g2", "PUBG Mobile Flash": "g3" };
 const WEEKDAYS = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
-const STRIP_DAYS = 16;
 
 let DATA = { items: [] };
 let state = { game: "全部", date: null, q: "" };
 
 function esc(s) {
   return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-}
-
-function ymd(d) {
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
 }
 
 function weekday(dateStr) {
@@ -209,24 +201,17 @@ function renderDateStrip() {
   const counts = {};
   DATA.items.forEach(it => { if (it.date) counts[it.date] = (counts[it.date] || 0) + 1; });
 
+  // 显示所有有数据的日期（最新在前），横向滚动可查全部
   const dates = Object.keys(counts).sort().reverse();
-  const base = dates.length ? new Date(dates[0] + "T00:00:00") : new Date();
-  const stripDates = [];
-  for (let i = 0; i < STRIP_DAYS; i++) {
-    const d = new Date(base);
-    d.setDate(d.getDate() - i);
-    stripDates.push(ymd(d));
-  }
-
-  strip.innerHTML = stripDates.map(d => {
-    const c = counts[d] || 0;
+  strip.innerHTML = dates.map(d => {
+    const c = counts[d];
     const shortD = d.slice(5).replace("-", ".");
     const active = state.date === d;
     return `
-      <div class="date-card ${active ? "active" : ""} ${c === 0 ? "empty" : ""}" data-date="${d}">
+      <div class="date-card ${active ? "active" : ""}" data-date="${d}">
         <div class="weekday">${weekday(d)}</div>
         <div class="day">${shortD}</div>
-        <div class="count">${c > 0 ? c + "条" : "·"}</div>
+        <div class="count">${c}条</div>
       </div>`;
   }).join("");
 }
@@ -259,7 +244,7 @@ function render() {
   const scope = state.date ? state.date : "全部日期";
   document.getElementById("count").textContent = `显示 ${items.length} / ${DATA.items.length} 条 · 日期：${scope}`;
   if (!items.length) {
-    list.innerHTML = `<div class="empty">没有匹配的记录（可点「查看全部日期」或「重置」）</div>`;
+    list.innerHTML = `<div class="empty">没有匹配的记录（可点「清除日期筛选」或「重置」）</div>`;
     return;
   }
   list.innerHTML = items.map(it => `
