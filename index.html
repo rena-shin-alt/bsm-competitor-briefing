@@ -40,6 +40,13 @@
   h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: .5px; }
   .sub { color: var(--muted); font-size: 13.5px; }
   .sub b { color: var(--ink); font-weight: 600; }
+  .head-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .lang-btn {
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    padding: 4px 13px; border-radius: 999px; font-size: 13px; cursor: pointer;
+    transition: all .15s; white-space: nowrap;
+  }
+  .lang-btn:hover { border-color: var(--accent); color: var(--accent); }
 
   .controls {
     position: sticky; top: 0; z-index: 5;
@@ -132,7 +139,10 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>🎮 Bloodstrike 竞品动态看板</h1>
+    <div class="head-row">
+      <h1 id="siteTitle">🎮 Bloodstrike 竞品动态看板</h1>
+      <button class="lang-btn" id="langBtn">EN</button>
+    </div>
     <div class="sub" id="subtitle">加载中…</div>
   </header>
 
@@ -141,7 +151,7 @@
 
     <div class="date-section">
       <div class="date-header">
-        <span class="date-hint">按日期筛选（再次点击当前日期可取消单日筛选）</span>
+        <span class="date-hint" id="filterHint">按日期筛选（再次点击当前日期可取消单日筛选）</span>
         <button class="btn-ghost" id="allDatesBtn">清除日期筛选</button>
       </div>
       <div class="date-strip" id="dateStrip"></div>
@@ -165,9 +175,48 @@
 const GAMES = ["Free Fire", "PUBG Mobile", "Call of Duty: Mobile", "PUBG Mobile Flash"];
 const GAME_CLASS = { "Free Fire": "g0", "PUBG Mobile": "g1", "Call of Duty: Mobile": "g2", "PUBG Mobile Flash": "g3" };
 const WEEKDAYS = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+const WEEKDAYS_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
+const REGION_EN = {
+  "北非": "North Africa", "伊拉克": "Iraq", "土耳其": "Türkiye", "全球": "Global",
+  "中东+北非": "MENA",
+  "北非（全球）": "North Africa (Global)", "伊拉克（全球）": "Iraq (Global)",
+  "土耳其（全球）": "Türkiye (Global)", "中东+北非（全球）": "MENA (Global)",
+  "中东+北非（摩洛哥）": "MENA (Morocco)"
+};
+const SOURCE_EN = {
+  "Call of Duty 官网": "Call of Duty Official", "Free Fire 官网": "Free Fire Official",
+  "Free Fire 官网（PT）": "Free Fire Official (PT)", "PUBG Mobile 官网": "PUBG Mobile Official",
+  "使命召唤手游官网": "CODM Official (CN)", "官方公众号（微信）": "Official WeChat",
+  "广大大（素材直采）": "Guangdada (creative data)", "Level Infinite 官方新闻": "Level Infinite News",
+  "Morocco 赛官方规则书": "Morocco Tournament Rulebook"
+};
+const UI = {
+  zh: {
+    title: "🎮 Bloodstrike 竞品动态看板", all: "全部",
+    filterHint: "按日期筛选（再次点击当前日期可取消单日筛选）", clearDate: "清除日期筛选",
+    searchPh: "搜索标题 / 摘要 / 来源…", reset: "重置",
+    noMatch: "没有匹配的记录（可点「清除日期筛选」或「重置」）",
+    footer: "来源为采集时记录的媒体 / 官方站点，链接指向具体文章（个别冷门来源为站点首页）。数据仅供内部参考，请以官方公告为准。",
+    sources: "来源", unit: "条", allDates: "全部日期",
+    showing: (a, b, scope) => `显示 ${a} / ${b} 条 · 日期：${scope}`
+  },
+  en: {
+    title: "🎮 Bloodstrike Competitor Briefing", all: "All",
+    filterHint: "Filter by date (click the active date again to clear)", clearDate: "Clear date filter",
+    searchPh: "Search title / summary / source…", reset: "Reset",
+    noMatch: "No matching records (click 'Clear date filter' or 'Reset')",
+    footer: "Sources are the media / official sites recorded at collection time; links point to the specific articles (a few obscure sources link to their homepage). For internal reference only — always defer to official announcements.",
+    sources: "Sources", unit: "", allDates: "All dates",
+    showing: (a, b, scope) => `Showing ${a} / ${b} · Date: ${scope}`
+  }
+};
+
+let lang = "zh";
 let DATA = { items: [] };
 let state = { game: "全部", date: null, q: "" };
+
+function t(key) { return UI[lang][key]; }
 
 function esc(s) {
   return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -175,24 +224,27 @@ function esc(s) {
 
 function weekday(dateStr) {
   const d = new Date(dateStr + "T00:00:00");
-  return isNaN(d) ? "" : WEEKDAYS[d.getDay()];
+  if (isNaN(d)) return "";
+  return (lang === "en" ? WEEKDAYS_EN : WEEKDAYS)[d.getDay()];
 }
 
 function buildGameRow() {
   const row = document.getElementById("gameRow");
   row.innerHTML = "";
-  ["全部", ...GAMES].forEach((g, i) => {
+  ["全部", ...GAMES].forEach(g => {
     const c = document.createElement("div");
-    c.className = "chip game" + (g !== "全部" ? " " + GAME_CLASS[g] : "") + (state.game === g ? " on" : "");
-    c.textContent = g;
+    c.className = "chip game" + (g !== "全部" ? " " + GAME_CLASS[g] : "");
+    c.dataset.game = g;
+    c.textContent = g === "全部" ? t("all") : g;
     c.onclick = () => { state.game = g; refreshChips(); render(); };
     row.appendChild(c);
   });
+  refreshChips();
 }
 
 function refreshChips() {
   document.querySelectorAll("#gameRow .chip").forEach(el => {
-    el.classList.toggle("on", state.game === el.textContent);
+    el.classList.toggle("on", state.game === el.dataset.game);
   });
 }
 
@@ -211,7 +263,7 @@ function renderDateStrip() {
       <div class="date-card ${active ? "active" : ""}" data-date="${d}">
         <div class="weekday">${weekday(d)}</div>
         <div class="day">${shortD}</div>
-        <div class="count">${c}条</div>
+        <div class="count">${c}${t("unit")}</div>
       </div>`;
   }).join("");
 }
@@ -220,7 +272,7 @@ function matches(it) {
   if (state.game !== "全部" && it.game !== state.game) return false;
   if (state.date && it.date !== state.date) return false;
   if (state.q) {
-    const hay = (it.title + " " + it.summary + " " + (it.sources || []).map(s => s.name).join(" ") + " " + it.game + " " + (it.region || "")).toLowerCase();
+    const hay = (it.title + " " + it.summary + " " + (it.title_en || "") + " " + (it.summary_en || "") + " " + (it.sources || []).map(s => s.name).join(" ") + " " + it.game + " " + (it.region || "")).toLowerCase();
     if (!hay.includes(state.q.toLowerCase())) return false;
   }
   return true;
@@ -229,10 +281,11 @@ function matches(it) {
 function renderSources(sources) {
   if (!sources || !sources.length) return "";
   const parts = sources.map(s => {
-    if (s.url) return `<a class="src" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)}</a>`;
-    return `<span class="src text">${esc(s.name)}</span>`;
+    const name = lang === "en" ? (SOURCE_EN[s.name] || s.name) : s.name;
+    if (s.url) return `<a class="src" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a>`;
+    return `<span class="src text">${esc(name)}</span>`;
   });
-  return `<div class="sources"><span class="label">来源</span>${parts.join("")}</div>`;
+  return `<div class="sources"><span class="label">${t("sources")}</span>${parts.join("")}</div>`;
 }
 
 function render() {
@@ -241,37 +294,59 @@ function render() {
     .slice()
     .sort((a, b) => (a.date < b.date ? 1 : -1))
     .filter(matches);
-  const scope = state.date ? state.date : "全部日期";
-  document.getElementById("count").textContent = `显示 ${items.length} / ${DATA.items.length} 条 · 日期：${scope}`;
+  const scope = state.date ? state.date : t("allDates");
+  document.getElementById("count").textContent = UI[lang].showing(items.length, DATA.items.length, scope);
   if (!items.length) {
-    list.innerHTML = `<div class="empty">没有匹配的记录（可点「清除日期筛选」或「重置」）</div>`;
+    list.innerHTML = `<div class="empty">${t("noMatch")}</div>`;
     return;
   }
-  list.innerHTML = items.map(it => `
+  list.innerHTML = items.map(it => {
+    const title = lang === "en" ? (it.title_en || it.title) : it.title;
+    const summary = lang === "en" ? (it.summary_en || it.summary) : it.summary;
+    const region = lang === "en" ? (REGION_EN[it.region] || it.region) : it.region;
+    return `
     <div class="card">
       <div class="top">
         <span class="badge game ${GAME_CLASS[it.game] || "g0"}">${esc(it.game)}</span>
-        ${it.region ? `<span class="badge region">${esc(it.region)}</span>` : ""}
+        ${region ? `<span class="badge region">${esc(region)}</span>` : ""}
         <span class="date">${esc(it.date || "")}</span>
       </div>
-      <h2>${esc(it.title)}</h2>
-      <p class="summary">${esc(it.summary)}</p>
+      <h2>${esc(title)}</h2>
+      <p class="summary">${esc(summary)}</p>
       ${renderSources(it.sources)}
-    </div>
-  `).join("");
+    </div>`;
+  }).join("");
+}
+
+function renderSubtitle() {
+  const d = DATA.updated_at || "—";
+  const n = DATA.items.length;
+  const watch = (DATA.watchlist || []).join(" / ");
+  document.getElementById("subtitle").innerHTML = lang === "zh"
+    ? `最新数据 <b>${esc(d)}</b> · 共收录 <b>${n}</b> 条核实动态 · 覆盖 ${esc(watch)}`
+    : `Latest <b>${esc(d)}</b> · <b>${n}</b> verified updates · covering ${esc(watch)}`;
+}
+
+function applyUI() {
+  document.getElementById("siteTitle").textContent = t("title");
+  document.getElementById("filterHint").textContent = t("filterHint");
+  document.getElementById("allDatesBtn").textContent = t("clearDate");
+  document.getElementById("q").placeholder = t("searchPh");
+  document.getElementById("resetBtn").textContent = t("reset");
+  document.querySelector("footer").textContent = t("footer");
+  document.getElementById("langBtn").textContent = lang === "zh" ? "EN" : "中文";
 }
 
 async function load() {
   try {
     const r = await fetch("briefings.json?t=" + Date.now());
     DATA = await r.json();
-    document.getElementById("subtitle").innerHTML =
-      `最新数据 <b>${esc(DATA.updated_at || "—")}</b> · 共收录 <b>${DATA.items.length}</b> 条核实动态 · 覆盖 ${esc((DATA.watchlist || []).join(" / "))}`;
+    renderSubtitle();
     buildGameRow();
     renderDateStrip();
     render();
   } catch (e) {
-    document.getElementById("subtitle").textContent = "数据加载失败：" + e.message;
+    document.getElementById("subtitle").textContent = (lang === "zh" ? "数据加载失败：" : "Failed to load: ") + e.message;
   }
 }
 
@@ -297,6 +372,16 @@ document.getElementById("resetBtn").onclick = () => {
   render();
 };
 
+document.getElementById("langBtn").onclick = () => {
+  lang = lang === "zh" ? "en" : "zh";
+  applyUI();
+  renderSubtitle();
+  buildGameRow();
+  renderDateStrip();
+  render();
+};
+
+applyUI();
 load();
 </script>
 </body>

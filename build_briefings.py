@@ -15,6 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC_DIR = os.path.join(HERE, "data")
 RESOLVED_FILE = os.path.join(HERE, "resolved_sources.json")
 OUT_JSON = os.path.join(HERE, "briefings.json")
+I18N_FILE = os.path.join(HERE, "i18n_en.json")
 YEAR = 2026
 
 WATCHLIST = ["Free Fire", "PUBG Mobile", "Call of Duty: Mobile", "PUBG Mobile Flash"]
@@ -209,6 +210,11 @@ def main():
         with open(RESOLVED_FILE, encoding="utf-8") as fh:
             resolved = json.load(fh)
 
+    i18n = {}
+    if os.path.exists(I18N_FILE):
+        with open(I18N_FILE, encoding="utf-8") as fh:
+            i18n = json.load(fh)
+
     final, hit, tot = [], 0, 0
     for it in items:
         key = item_key(it)
@@ -229,11 +235,17 @@ def main():
                 else:
                     srcs.append({"name": s["name"], "url": f"https://{s['domain']}"})
         srcs = [s for s in srcs if s["url"] or s["name"]]
-        final.append({
+        item_out = {
             "game": it["game"], "region": it["region"], "date": it["date"],
             "title": build_title(it), "summary": summary, "sources": srcs,
             "_key": key, "_raw_date": it["raw_date"],
-        })
+        }
+        en = i18n.get(key) or {}
+        if en.get("title"):
+            item_out["title_en"] = en["title"]
+        if en.get("summary"):
+            item_out["summary_en"] = en["summary"]
+        final.append(item_out)
 
     data = {
         "updated_at": max((it["date"] or "") for it in final) or "",
