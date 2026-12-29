@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31",
+  "updated_at": "2026-12-22",
   "watchlist": [
     "Free Fire",
     "PUBG Mobile",
@@ -305,7 +305,7 @@
       "region": "伊拉克（全球）",
       "date": "2026-11-12",
       "title": "4.7「Arctic Chronicles」更新上线",
-      "summary": "4.7「Arctic Chronicles」更新上线（至 2027/1/12）：冰冻 Erangel、Glyph 能力+祭坛、Aurora Pegasus 坐骑、Wild Wolf 伙伴、Metro Royale: Seal City、Bentley/Ferrari/Godzilla 联动、Frost Festival（官方版本更新；伊拉克无专属活动）",
+      "summary": "4.7「Arctic Chronicles」更新上线（至 2027/1/12）：冰冻 Erangel、Glyph 能力+祭坛、Aurora Pegasus 坐骑、Wild Wolf 伙伴、Metro Royale: Seal City、Bentley/Ferrari/Godzilla 联动、Frost Festival；另含 New Year 2027 跨年活动（12/31 倒计时+烟花）（官方版本更新；伊拉克无专属活动）",
       "sources": [
         {
           "name": "Akhbar Al-Iraq",
@@ -313,7 +313,7 @@
         }
       ],
       "title_en": "Version 4.7 'Arctic Chronicles' Update Launch",
-      "summary_en": "Version 4.7 'Arctic Chronicles' update launched (until 2027/1/12): frozen Erangel, Glyph abilities + altars, Aurora Pegasus mount, Wild Wolf companion, Metro Royale: Seal City, Bentley/Ferrari/Godzilla collabs, Frost Festival (official version update; no Iraq-specific events)"
+      "summary_en": "Version 4.7 'Arctic Chronicles' update launched (until 2027/1/12): frozen Erangel, Glyph abilities + altars, Aurora Pegasus mount, Wild Wolf companion, Metro Royale: Seal City, Bentley/Ferrari/Godzilla collabs, Frost Festival (official version update; no Iraq-specific events) Also includes the New Year 2027 countdown event (12/31: giant countdown + midnight fireworks)."
     },
     {
       "game": "Free Fire",
@@ -715,29 +715,6 @@
       ],
       "title_en": "'12 Days of Deals' Holiday Sale Launch",
       "summary_en": "'12 Days of Deals' holiday sale launched (from 12/22, until 1/2): limited-time discounts on Store Draws / crates / Bundles; Ghost – Loose Ends Bundle returns at a discount; Xmas limited card event (discounted Xmas Card Tokens, usable on Jingle Jingle, Holiday Cheer rerun draws and the new Iron Saint draw) (official ✓; no Türkiye-specific events)"
-    },
-    {
-      "game": "PUBG Mobile",
-      "region": "伊拉克（全球）",
-      "date": "2026-12-31",
-      "title": "New Year 2027 跨年活动",
-      "summary": "New Year 2027 跨年活动（4.7 版本内，12/31 20:00 服务器当地）：天空出现巨型新年倒计时 + 午夜烟花秀；新年烟花发射器可自行燃放；Erangel / Livik 音乐喷泉随新年音乐律动；覆盖 Erangel、Livik、Miramar、Sanhok、Karakin、Nusa、Brainrot 等多图（官方✅（GamesPress 4.7 版本文档）；为 4.7 预告口径、12/31 起；伊拉克无专属活动）",
-      "sources": [
-        {
-          "name": "GamesPress",
-          "url": "https://www.gamespress.com/PUBG-MOBILE-BRINGS-MYTHICAL-CREATURES-AND-FROZEN-ADVENTURES-TO-VERSION"
-        },
-        {
-          "name": "TapTap",
-          "url": "https://www.taptap.cn/moment/881147825243553801"
-        },
-        {
-          "name": "16score",
-          "url": "https://www.16score.com/bgmi/bgmi-snow-festival-2026-crystal-ball-new-year-dates"
-        }
-      ],
-      "title_en": "New Year 2027 Countdown Event",
-      "summary_en": "New Year 2027 event (within version 4.7, 12/31 20:00 local server time): giant New Year countdown in the sky + midnight fireworks show; New Year Firework Launcher to fire your own; Erangel / Livik music fountain syncs with New Year music; covers Erangel, Livik, Miramar, Sanhok, Karakin, Nusa, Brainrot and more (official ✓ (GamesPress 4.7 doc); 4.7 teaser timing, from 12/31; no Iraq-specific events)"
     }
   ]
 }
