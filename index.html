@@ -248,19 +248,39 @@ function refreshChips() {
   });
 }
 
+function fmtDate(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
 function renderDateStrip() {
   const strip = document.getElementById("dateStrip");
   const counts = {};
   DATA.items.forEach(it => { if (it.date) counts[it.date] = (counts[it.date] || 0) + 1; });
 
-  // 显示所有有数据的日期（最新在前），横向滚动可查全部
-  const dates = Object.keys(counts).sort().reverse();
+  const allDates = Object.keys(counts);
+  if (!allDates.length) { strip.innerHTML = ""; return; }
+  const min = allDates.reduce((a, b) => (a < b ? a : b));
+  const max = allDates.reduce((a, b) => (a > b ? a : b));
+
+  // 从最早到最新逐日补齐（无动态的日期显示 0 条），最新在前
+  const dates = [];
+  const cur = new Date(min + "T00:00:00");
+  const end = new Date(max + "T00:00:00");
+  while (cur <= end) {
+    dates.push(fmtDate(cur));
+    cur.setDate(cur.getDate() + 1);
+  }
+  dates.reverse();
+
   strip.innerHTML = dates.map(d => {
-    const c = counts[d];
+    const c = counts[d] || 0;
     const shortD = d.slice(5).replace("-", ".");
     const active = state.date === d;
     return `
-      <div class="date-card ${active ? "active" : ""}" data-date="${d}">
+      <div class="date-card ${active ? "active" : ""} ${c === 0 ? "empty" : ""}" data-date="${d}">
         <div class="weekday">${weekday(d)}</div>
         <div class="day">${shortD}</div>
         <div class="count">${c}${t("unit")}</div>
